@@ -1,5 +1,13 @@
 # Nyanmeshi JAPAN — Site Instructions
 
+## Publishing: owner confirmation required
+**Never publish without the owner's explicit confirmation (owner, Jan 2027).** Every push to `main` publishes nyanmeshi.com, so this covers every push, however small, including the Google rating and `/sync-site`.
+1. Make the change locally and run `check_site.py` (must PASS)
+2. Show the owner the draft of both pages, EN and JA (local preview or screenshots)
+3. Ask, and push only after a clear yes to that draft. If the draft changes afterwards, ask again
+
+"Update the website" is a request for a draft, not permission to publish. No GitHub issues, PRs or draft branches either: this repo is public, so they would expose the draft.
+
 ## Code Search
 Always use `mcp__code-index__search_code_advanced` and `mcp__code-index__find_files` for any code searches. Never use grep or find for code lookups — they waste tokens.
 
@@ -58,7 +66,7 @@ The site deliberately does NOT publish current or upcoming events (owner, Oct 20
 - Malaysia is an established market, stated undated ("in Singapore and Malaysia"): no "since August 2026", no "expanded to", no launch month (owner, Dec 2026). Never future tense (「出店します」), and don't claim more than Kuala Lumpur department-store fairs
 - Malaysia has its own accounts, @nyanmeshimy on Instagram and Facebook (`instagram_my`/`facebook_my` in `_config.yml`), linked from Find Us and the footer; YouTube is shared
 - Don't reintroduce dated "now/next" content, interactive/venue-level maps, countdowns, or per-event JSON-LD. Presence is conveyed by the static Our Reach section (all 5 Singapore regions + Kuala Lumpur), which only grows and never needs syncing
-- `/sync-site` (`.claude/commands/sync-site.md`) is the one-step refresh: `python3 scripts/refresh_site.py` pulls the live Google rating (`sync_gbp.py`), then runs `check_site.py` (must PASS) before any push. Review quotes stay hand-curated
+- `/sync-site` (`.claude/commands/sync-site.md`) is the one-step refresh: `python3 scripts/refresh_site.py` pulls the live Google rating (`sync_gbp.py`), then runs `check_site.py` (must PASS); it is published only after the owner confirms. Review quotes stay hand-curated
 
 ## Confidentiality
 This is a PUBLIC repository — never commit tokens or credentials, and never hardcode confidential business strings (payee or worker names) even in tooling; `scripts/check_site.py` derives its blocklist from the private finance repo at runtime for this reason. Menu items are fine to publish. PAST venue details are competitive intelligence (competitors mine this site to copy the venue circuit): the site carries no venue list or venue-level map: the interactive map was removed Oct 2026 and replaced by the static "Our Reach" dot-matrix island (`_includes/reach-map.svg`, generated once by `scripts/make_reach_map.py` from URA region boundaries) with all five regions lit, region-level only, and the gallery names only marquee credentials (Gardens by the Bay, Isetan Scotts, Takashimaya, Seibu KL, bank roadshow clients) — heartland Pasar Malam venues are never named once the event has wrapped. No venue lists and no aggregate counts either; the full venue list is shared with prospective partners privately, on request. Do NOT publish menu prices — not confidential, but they vary over time and by venue, so the owner keeps them off the site (signature dishes only; no sub-menu items either). Never publish rent, commissions, sales figures, supplier costs, payees, or worker names. Run `check_site.py` before shipping.

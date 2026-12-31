@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Unattended daily refresh: pull the latest figures and publish them.
+"""Refresh: pull the latest figures, and publish them only with --publish.
 
-    python3 scripts/auto_refresh.py            # run (cron does this daily)
-    python3 scripts/auto_refresh.py --dry-run  # everything except commit/push
+    python3 scripts/auto_refresh.py            # refresh and verify only
+    python3 scripts/auto_refresh.py --publish  # also commit and push
+
+Never schedule --publish: every publish needs the owner's confirmation first
+(see CLAUDE.md, Publishing).
 
 Runs refresh_site.py (live Google rating, ledger floors, full verification)
-and, only if Verify PASSes, commits and pushes. Guard rails, because nobody
-is watching:
+and, only with --publish and if Verify PASSes, commits and pushes. Guard rails:
 
   * It only ever commits AUTO_FILES (the generated Google rating file). If
     anything else in the working tree is modified, it skips the whole run,
@@ -50,7 +52,7 @@ def changed_files():
 
 
 def main():
-    dry = "--dry-run" in sys.argv
+    dry = "--publish" not in sys.argv
     branch = git("rev-parse", "--abbrev-ref", "HEAD", check=False).strip()
     if branch != "main":
         log(f"SKIP: checked out on '{branch}', not main; not auto-publishing")
@@ -94,7 +96,7 @@ def main():
         log(f"FAIL: unexpected changes {sorted(changes - AUTO_FILES)}, nothing published")
         return 1
     if dry:
-        log(f"DRY RUN: would publish {sorted(changes)}")
+        log(f"NOT PUBLISHED: {sorted(changes)} updated locally, needs the owner's confirmation")
         return 0
 
     try:

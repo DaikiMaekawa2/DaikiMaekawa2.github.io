@@ -20,7 +20,8 @@ scripts/                   sync + verification tooling
 
 ## Updating content
 
-Most content is plain YAML in `_data/` — edit, build, push. English fields
+Most content is plain YAML in `_data/` — edit, build, get the
+owner's confirmation, push. English fields
 have `*_ja` counterparts for the Japanese page; fill both.
 
 The site is evergreen: it does not list current or upcoming events (those
@@ -78,4 +79,5 @@ method — if you use the meta tag, set `google_site_verification` in
 jekyll serve    # local preview at http://localhost:4000
 ```
 
-GitHub Pages builds and deploys automatically on push to `main`.
+GitHub Pages builds and deploys automatically on push to `main`, so
+never push without the owner's confirmation of the draft.

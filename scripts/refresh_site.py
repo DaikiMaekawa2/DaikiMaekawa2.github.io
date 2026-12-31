@@ -10,7 +10,7 @@ Business counts (venues, stall-days) are deliberately never published
 (owner, Oct 2026), so nothing here reads the finance ledger.
 
 Ends with the list of changed files. Publishing is left to the caller
-(/sync-site commits and pushes when this exits 0).
+(/sync-site publishes only after this exits 0 and the owner confirms).
 """
 
 import subprocess
