@@ -38,7 +38,7 @@
       "url": "{{ site.url }}",
       "logo": "{{ site.url }}/favicon.png",
       "image": "{{ site.url }}/assets/img/nyanmeshi_logo.jpg",
-      "description": "Singapore's specialist for authentic Japanese culinary pop-ups, F&B activations at department stores, bank roadshows, and Pasar Malams island-wide.",
+      "description": "Singapore's specialist for authentic Japanese culinary pop-ups, F&B activations at department stores, bank roadshows and Pasar Malams island-wide, plus department-store fairs in Malaysia.",
       "email": "{{ site.email }}",
       "telephone": "+{{ site.whatsapp }}",
       "areaServed": ["SG", "MY"],
@@ -47,7 +47,9 @@
         "https://www.instagram.com/{{ site.instagram }}",
         "https://www.facebook.com/{{ site.facebook }}",
         "https://www.youtube.com/@{{ site.youtube }}",
-        "https://www.tiktok.com/@{{ site.tiktok }}"
+        "https://www.tiktok.com/@{{ site.tiktok }}",
+        "https://www.instagram.com/{{ site.instagram_my }}",
+        "https://www.facebook.com/{{ site.facebook_my }}"
       ]
     }
     </script>
@@ -133,6 +135,10 @@
                 <div class="footer-socials">
                     {% include social-links.html %}
                 </div>
+                <p class="footer-market">{{ t.footer.follow_my }}:
+                    <a href="https://www.instagram.com/{{ site.instagram_my }}/" target="_blank" rel="noopener noreferrer" data-cta="instagram_my_footer">Instagram</a> ·
+                    <a href="https://www.facebook.com/{{ site.facebook_my }}" target="_blank" rel="noopener noreferrer" data-cta="facebook_my_footer">Facebook</a>
+                </p>
             </div>
         </div>
         <div class="copyright">&copy; {{ site.time | date: '%Y' }} {{ site.title }} {{ t.footer.rights }} &nbsp;·&nbsp; <a href="/terms.html">Terms of Service</a> &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/data-deletion.html">Data Deletion</a></div>

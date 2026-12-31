@@ -36,7 +36,7 @@ When reviewing or improving this site, assess from all relevant perspectives bef
 - Clarity and specificity of trust signals (prefer concrete numbers over vague labels)
 - Consistency in Japanese term usage (Matsuri, Omotenashi — always italicised)
 - No em dashes in site copy (owner, Jul 2026): never "—" mid-sentence in EN and never "——"/"—" in JA on any rendered page; it reads as AI-generated. Use commas, a colon, or a full stop instead; "·" is fine as a separator in titles/type labels. En dashes in date ranges ("12 – 24 August") are fine. Code comments and repo docs are exempt
-- Footprint/achievement claims state only achieved or firmly scheduled facts with dates, e.g. "across Singapore and, since August 2026, in Malaysia"; applies to EN and JA equally. Per owner directive (Jul 2026), "Southeast Asia" may appear as directional market framing in the supplier pitch (e.g. 「シンガポールから東南アジアへ」, "gateway to Southeast Asia") — but never as a claim of operations across the region (no "across Southeast Asia" / 「東南アジア全域へ」)
+- Footprint/achievement claims state only achieved facts, e.g. "in Singapore and Malaysia"; applies to EN and JA equally. Per owner directive (Jul 2026), "Southeast Asia" may appear as directional market framing in the supplier pitch (e.g. 「シンガポールから東南アジアへ」, "gateway to Southeast Asia") — but never as a claim of operations across the region (no "across Southeast Asia" / 「東南アジア全域へ」)
 - Dual-audience positioning (owner, Jul 2026): the two language pages pitch different partners and are NOT translations of each other in hero/story/expertise/CTA. EN targets event organizers and venue managers — why us: crowd-pulling track record, SFA compliance, turnkey operations. JA targets Japanese food suppliers and brands — why us: proven local sales force (販売実績), Singapore→SEA market access, Japanese-language local team. Shared facts (dates, venue names, stat values) stay identical across languages
 
 ## Site Structure (Jekyll, bilingual EN/JA)
@@ -55,7 +55,8 @@ When reviewing or improving this site, assess from all relevant perspectives bef
 The site deliberately does NOT publish current or upcoming events (owner, Oct 2026): keeping a live schedule fresh was too costly, and a stale one hurts credibility. "Where's the stall this week?" is answered by Instagram (the Find Us band links there). Keep every claim evergreen so the site never needs a deadline-driven update:
 - No business counts anywhere (owner, Oct 2026): no venue counts, stall-days, activation counts or country counts on either language, and none in the repo history. The JA numbers band and the EN/JA track-record timeline were removed for this; both pages use the qualitative proof band (`_data/proof.yml`). `check_site.py` fails if `_data/stats.yml` returns or a page mentions stall-days/venue counts
 - Google rating/count are never hand-typed: `scripts/sync_gbp.py` generates `_data/gbp.yml` via the marketing repo's GBP API client (live pull, daily snapshot as fallback; no credentials in this repo) (rating to one decimal, count as a floor like "20+"); `check_site.py` fails if the site overstates the live profile. GBP performance metrics (impressions, clicks) stay internal
-- Milestones are dated past facts ("since August 2026", "in August 2026"), never future tense ("from August 2026", 「出店します」)
+- Malaysia is an established market, stated undated ("in Singapore and Malaysia"): no "since August 2026", no "expanded to", no launch month (owner, Dec 2026). Never future tense (「出店します」), and don't claim more than Kuala Lumpur department-store fairs
+- Malaysia has its own accounts, @nyanmeshimy on Instagram and Facebook (`instagram_my`/`facebook_my` in `_config.yml`), linked from Find Us and the footer; YouTube is shared
 - Don't reintroduce dated "now/next" content, interactive/venue-level maps, countdowns, or per-event JSON-LD. Presence is conveyed by the static Our Reach section (all 5 Singapore regions + Kuala Lumpur), which only grows and never needs syncing
 - `/sync-site` (`.claude/commands/sync-site.md`) is the one-step refresh: `python3 scripts/refresh_site.py` pulls the live Google rating (`sync_gbp.py`), then runs `check_site.py` (must PASS) before any push. Review quotes stay hand-curated
 
@@ -77,4 +78,4 @@ This is a PUBLIC repository — never commit tokens or credentials, and never ha
 - Company: Nyanmeshi JAPAN PTE. LTD. — Singapore-based specialist for Japanese culinary pop-ups and F&B activations
 - Brand tone: premium, authentic, approachable — not flashy
 - Key contacts: emi.maekawa@nyanmeshi.com · WhatsApp +65 98615103
-- Social: @nyanmeshijp (Instagram, TikTok, YouTube), nyanmeshijp (Facebook)
+- Social: @nyanmeshijp (Instagram, TikTok, YouTube), nyanmeshijp (Facebook); Malaysia: @nyanmeshimy (Instagram, Facebook)

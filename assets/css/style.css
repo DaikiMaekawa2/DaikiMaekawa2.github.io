@@ -773,6 +773,18 @@ nav.scrolled .logo-img {
     font-style: italic;
 }
 
+.follow-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.follow-cta strong {
+    font-weight: 700;
+    margin-right: 4px;
+}
+
 .follow-cta {
     display: inline-flex;
     align-items: center;
@@ -1218,6 +1230,20 @@ footer {
     border-color: var(--brand-red);
     background: var(--brand-red);
     transform: translateY(-3px);
+}
+
+.footer-col .footer-market {
+    font-size: 0.85rem;
+    margin: 20px 0 0;
+}
+
+.footer-market a {
+    color: rgba(255,255,255,0.8);
+    text-underline-offset: 3px;
+}
+
+.footer-market a:hover {
+    color: var(--paper-white);
 }
 
 .copyright {

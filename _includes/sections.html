@@ -349,10 +349,16 @@
                 <div class="divider"></div>
             </div>
             <p class="follow-lead">{{ t.follow.lead }}</p>
-            <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener noreferrer" class="follow-cta" data-cta="instagram_find_us">
-                {% include icon-instagram.html %}
-                {{ t.follow.cta }}
-            </a>
+            <div class="follow-ctas">
+                <a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener noreferrer" class="follow-cta" data-cta="instagram_find_us" aria-label="{{ t.follow.cta_aria }}">
+                    {% include icon-instagram.html %}
+                    <span><strong>{{ t.follow.cta_label }}</strong> @{{ site.instagram }}</span>
+                </a>
+                <a href="https://www.instagram.com/{{ site.instagram_my }}/" target="_blank" rel="noopener noreferrer" class="follow-cta" data-cta="instagram_find_us_my" aria-label="{{ t.follow.cta_my_aria }}">
+                    {% include icon-instagram.html %}
+                    <span><strong>{{ t.follow.cta_my_label }}</strong> @{{ site.instagram_my }}</span>
+                </a>
+            </div>
             <p class="follow-caption">{{ t.follow.caption }}</p>
         </div>
     </section>
